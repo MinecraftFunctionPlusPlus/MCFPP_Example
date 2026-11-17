@@ -1,0 +1,22 @@
+func increment(points: ScoreRef) {
+    points.tryRead { value -> points.set(value + 1) }
+}
+
+func main() {
+    /scoreboard objectives add showcase_points dummy
+    const points = scoreRef("#player", "showcase_points")
+    points.set(10)
+    increment(points)
+
+    /data modify storage showcase:references first set value 0
+    /data modify storage showcase:references second set value 99
+    var current = nbtStorageRef<int>("showcase:references", "first")
+    const saved = current
+    current = nbtStorageRef<int>("showcase:references", "second")
+    saved.set(21)
+    saved.tryRead { value -> print(value) }
+
+    const absent = nbtStorageRef<int>("showcase:references", "missing")
+    var present = absent.tryRead { value -> print(value) }
+    if (!present) { print("missing is different from zero") }
+}

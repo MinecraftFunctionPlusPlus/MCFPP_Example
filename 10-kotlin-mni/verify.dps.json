@@ -1,0 +1,14 @@
+{
+  "version": "26.3",
+  "packs": ["build/mni"],
+  "unsupported": "error",
+  "failOnMissingResources": true,
+  "steps": [
+    {"load": true},
+    {"function": "showcase.mni:main"}
+  ],
+  "assertions": [
+    {"score": {"target": "#answer", "objective": "showcase_mni", "equals": 42}},
+    {"score": {"target": "#total", "objective": "showcase_mni", "equals": 6}}
+  ]
+}

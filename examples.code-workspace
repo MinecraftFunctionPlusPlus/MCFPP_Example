@@ -1,0 +1,43 @@
+{
+  "folders": [
+    {
+      "path": "01-language-basics"
+    },
+    {
+      "path": "02-data-models"
+    },
+    {
+      "path": "03-functions-collections"
+    },
+    {
+      "path": "04-text-commands"
+    },
+    {
+      "path": "05-score-nbt"
+    },
+    {
+      "path": "06-entities-context"
+    },
+    {
+      "path": "07-display-animation"
+    },
+    {
+      "path": "08-vanilla-resources"
+    },
+    {
+      "path": "09-tests-debugger"
+    },
+    {
+      "path": "10-kotlin-mni"
+    },
+    {
+      "path": "11-editor-tour"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.mcfpp": true,
+      "**/build": true
+    }
+  }
+}

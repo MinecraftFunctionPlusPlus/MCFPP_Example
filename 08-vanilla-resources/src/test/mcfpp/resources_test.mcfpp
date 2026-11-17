@@ -1,0 +1,9 @@
+import mcfpp.test:*
+
+@Test
+func vanillaCallbackInvokesMcfpp() {
+    main()
+    /execute as @a[limit=1] run function showcase.resources:on_use
+    var found = scoreRef("#uses", "showcase_resources").tryRead { value -> assertEquals(1, value) }
+    assertTrue(found)
+}

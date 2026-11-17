@@ -1,0 +1,33 @@
+data Position {
+    var x: int
+    var y: int
+    new(x: int, y: int) { return { x, y } }
+}
+
+data Named { var name: string }
+
+/// 同一个对象同时具有位置和名称合同。
+data Marker: Position, Named {
+    var active: bool
+    new(x: int, y: int, name: string) {
+        return { x, y, name, active: true }
+    }
+    func total(): int { return this.x + this.y }
+}
+
+data Box<T> { var value: T }
+data Reward { var amount: int? }
+
+func label(value: { name: string }): string { return value.name }
+func rewardOrDefault(reward: Reward): int { return reward.amount ?: 7 }
+
+func main() {
+    var marker = Marker.new(3, 4, "spawn")
+    var box: Box<int> = { value: marker.total() }
+    var missing: Reward = {}
+    var zero: Reward = { amount: 0 }
+    print(label(marker))
+    print(box.value)
+    print(rewardOrDefault(missing))
+    print(rewardOrDefault(zero))
+}

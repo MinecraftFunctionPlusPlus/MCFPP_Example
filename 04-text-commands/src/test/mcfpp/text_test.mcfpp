@@ -1,0 +1,9 @@
+import mcfpp.test:*
+
+@Test
+func commandInterpolation() {
+    main()
+    var points = scoreRef("#points", "showcase_text")
+    var found = points.tryRead { value -> assertEquals(25, value) }
+    assertTrue(found)
+}

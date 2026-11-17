@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-18",
+  "minecraftVersion": "26.3",
+  "compilerSha256": "0cc7fa302d40aba3dde78dca3b9bd8ec5bf48be271f7ccaa6e5bfb000b5c06b3",
+  "dsbSha256": "6041464481ca6017316e4d08c65a08cb2fc304aa8c5585a7a37ffc64b2352d44",
+  "checks": [
+    {
+      "example": "01-language-basics",
+      "mode": "test",
+      "passed": true,
+      "exitCode": 0,
+      "sourceTests": [
+        {
+          "id": "showcase.basics:arithmetic",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "example": "02-data-models",
+      "mode": "test",
+      "passed": true,
+      "exitCode": 0,
+      "sourceTests": [
+        {
+          "id": "showcase.models:composedModels",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "example": "03-functions-collections",
+      "mode": "test",
+      "passed": true,
+      "exitCode": 0,
+      "sourceTests": [
+        {
+          "id": "showcase.collections:filteredRewards",
+          "status": "passed"
+        },
+        {
+          "id": "showcase.collections:functionValues",
+          "status": "passed"
+        },
+        {
+          "id": "showcase.collections:transformsPreserveTheSource",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "example": "04-text-commands",
+      "mode": "test",
+      "passed": true,
+      "exitCode": 0,
+      "sourceTests": [
+        {
+          "id": "showcase.text:commandInterpolation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "example": "05-score-nbt",
+      "mode": "test",
+      "passed": true,
+      "exitCode": 0,
+      "sourceTests": [
+        {
+          "id": "showcase.references:addressCopiesKeepTheirTarget",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "example": "06-entities-context",
+      "mode": "test",
+      "passed": true,
+      "exitCode": 0,
+      "sourceTests": [
+        {
+          "id": "showcase.entities:independentEntityFields",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "example": "07-display-animation",
+      "mode": "test",
+      "passed": true,
+      "exitCode": 0,
+      "sourceTests": [
+        {
+          "id": "showcase.animation:bounceEndpoints",
+          "status": "passed"
+        },
+        {
+          "id": "showcase.animation:previewDisplay",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "example": "08-vanilla-resources",
+      "mode": "test",
+      "passed": true,
+      "exitCode": 0,
+      "sourceTests": [
+        {
+          "id": "showcase.resources:vanillaCallbackInvokesMcfpp",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "example": "09-tests-debugger",
+      "mode": "test",
+      "passed": true,
+      "exitCode": 0,
+      "sourceTests": [
+        {
+          "id": "showcase.debugger:pendingFeature",
+          "status": "skipped"
+        },
+        {
+          "id": "showcase.debugger:recursiveResult",
+          "status": "passed"
+        },
+        {
+          "id": "showcase.debugger:structuredValues",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "example": "10-kotlin-mni",
+      "mode": "test",
+      "passed": true,
+      "exitCode": 0,
+      "datapackTests": [
+        {
+          "passed": true
+        }
+      ]
+    },
+    {
+      "example": "11-editor-tour",
+      "mode": "test",
+      "passed": true,
+      "exitCode": 0,
+      "sourceTests": [
+        {
+          "id": "showcase.editor:crossFileResolution",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

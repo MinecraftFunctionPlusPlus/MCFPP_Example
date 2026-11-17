@@ -1,0 +1,16 @@
+import mcfpp.test:*
+
+@Test
+func bounceEndpoints() {
+    assertTrue(bounce(0.0) == 0.0)
+    assertTrue(bounce(1.0) == 1.0)
+}
+
+@AfterEach
+func removeDisplay() { cleanup() }
+
+@Test
+func previewDisplay() {
+    main()
+    assertEquals(1, @e.tag("showcase_animation").count())
+}

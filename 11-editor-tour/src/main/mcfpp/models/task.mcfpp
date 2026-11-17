@@ -1,0 +1,19 @@
+namespace showcase.editor.models
+
+/// # Task
+/// 编辑器导航、类型层次和结构视图的起点。
+data Task {
+    /// 展示在界面上的名称。
+    var name: string
+    var points: int
+    var bonus: int?
+    new(name: string, points: int) { return { name, points } }
+
+    /// 读取基础积分；可选奖励由调用方决定如何使用。
+    /// @return 当前基础积分。
+    func total(): int { return this.points }
+}
+
+data NamedTask: Task {
+    var category: string = "daily"
+}

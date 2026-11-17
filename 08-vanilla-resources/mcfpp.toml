@@ -1,0 +1,18 @@
+schema = 1
+name = "resources"
+namespace = "showcase.resources"
+version = "26.3"
+description = "原版资源整合"
+sourcePath = "src/main/mcfpp"
+targetPath = "build"
+dataPath = "src/main/resources/data"
+assetsPath = "src/main/resources/assets"
+
+[toolchain]
+version = "java25-v1"
+
+[mni]
+enabled = false
+
+[entrypoints]
+"showcase.resources:on_use" = "showcase.resources:handleUse"

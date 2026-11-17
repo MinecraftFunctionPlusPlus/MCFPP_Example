@@ -1,0 +1,16 @@
+import mcfpp.lang:*
+
+/// advancement 奖励由 mcfpp.toml 中的稳定入口调用。
+func handleUse() {
+    /scoreboard players add #uses showcase_resources 1
+    print(Text.translatable("showcase.wand_used", [], "Spyglass callback received"))
+    /function showcase.resources:effects
+    /advancement revoke @s only showcase.resources:use_spyglass
+}
+
+func main() {
+    /scoreboard objectives add showcase_resources dummy
+    /scoreboard players set #uses showcase_resources 0
+    print(Text.translatable("showcase.welcome", [Text.of("MCFPP")], "Welcome, %s!"))
+    /function showcase.resources:effects
+}

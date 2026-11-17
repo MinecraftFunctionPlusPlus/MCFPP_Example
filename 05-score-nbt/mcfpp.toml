@@ -1,0 +1,13 @@
+schema = 1
+name = "references"
+namespace = "showcase.references"
+version = "26.3"
+description = "ScoreRef 与 NBTRef"
+sourcePath = "src/main/mcfpp"
+targetPath = "build"
+
+[toolchain]
+version = "java25-v1"
+
+[mni]
+enabled = false

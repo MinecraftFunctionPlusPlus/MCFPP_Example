@@ -1,33 +1,15 @@
-plugins {
-    kotlin("jvm") version "1.9.23"
-    id("mcfpp-gradle") version "1.0.2-SNAPSHOT"
+plugins { base }
+
+// Each numbered directory is a standalone CLI project.
+val verifyExamples by tasks.registering(Exec::class) {
+    group = "verification"
+    description = "Build showcases and run source tests when a DSB JAR is configured."
+    val compilerJar = providers.gradleProperty("compilerJar").orElse(providers.environmentVariable("MCFPP_COMPILER_JAR"))
+    val dsbJar = providers.gradleProperty("dsbJar").orElse(providers.environmentVariable("DSB_JAR"))
+    commandLine("node", "tools/verify.mjs")
+    compilerJar.orNull?.let { args("--compiler", it) }
+    dsbJar.orNull?.let { args("--mode", "build", "--mode", "test", "--dsb", it) }
+    if (providers.gradleProperty("offlineExamples").orNull == "true") args("--offline")
 }
 
-mcfpp {
-    version = "1.21.4"
-    description = "MCFPP Example Project"
-
-}
-
-repositories {
-    mavenCentral()
-    maven("https://nexus.mcfpp.top/repository/maven-public/")
-    maven("https://jitpack.io")
-    maven("https://maven.aliyun.com/nexus/content/groups/public/")
-    maven("https://libraries.minecraft.net")
-}
-
-group = "top.mcfpp"
-version = "1.0-SNAPSHOT"
-
-dependencies {
-    testImplementation("org.jetbrains.kotlin:kotlin-test")
-    implementation("top.mcfpp:mcfpp:1.0.2-SNAPSHOT")
-}
-
-tasks.test {
-    useJUnitPlatform()
-}
-kotlin {
-    jvmToolchain(21)
-}
+tasks.check { dependsOn(verifyExamples) }

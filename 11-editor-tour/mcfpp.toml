@@ -1,0 +1,13 @@
+schema = 1
+name = "editor"
+namespace = "showcase.editor"
+version = "26.3"
+description = "编辑器与文档导览"
+sourcePath = "src/main/mcfpp"
+targetPath = "build"
+
+[toolchain]
+version = "java25-v1"
+
+[mni]
+enabled = false

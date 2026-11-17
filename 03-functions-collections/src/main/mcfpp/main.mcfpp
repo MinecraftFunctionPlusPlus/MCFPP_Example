@@ -1,0 +1,26 @@
+func doubled(value: int): int { return value * 2 }
+
+func doubledTotal(values: list<int>): int {
+    var transformed = values.map { it * 2 }
+    return transformed.fold(0) { total, value -> total + value }
+}
+
+/// 过滤偶数，再映射为奖励，最后累积。
+func rewardTotal(values: list<int>): int {
+    var multiplier = 5
+    var rewards = values.filter { it % 2 == 0 }.map { it * multiplier }
+    return rewards.fold(0) { total, value -> total + value }
+}
+
+func main() {
+    var transform: (int) -> int = doubled
+    var add: (int, int) -> int = { left, right -> left + right }
+    var values = [1, 2]
+    var total = rewardTotal(values)
+    print(add(2, 3))
+    print(transform(4))
+    print(doubledTotal(values))
+    print(total)
+    const label = "  MCFPP  ".trim().lowercase()
+    print(label)
+}

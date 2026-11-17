@@ -1,0 +1,7 @@
+namespace showcase.editor.services
+import showcase.editor.models:Task
+
+/// 计算任务奖励。对 Task 使用 Find Usages，查看跨文件参数引用。
+/// @param task 要计算的任务。
+/// @return 奖励分数。
+func reward(task: Task): int { return task.total() * 2 }

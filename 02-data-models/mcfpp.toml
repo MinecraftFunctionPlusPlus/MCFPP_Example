@@ -1,0 +1,13 @@
+schema = 1
+name = "models"
+namespace = "showcase.models"
+version = "26.3"
+description = "数据模型与泛型"
+sourcePath = "src/main/mcfpp"
+targetPath = "build"
+
+[toolchain]
+version = "java25-v1"
+
+[mni]
+enabled = false

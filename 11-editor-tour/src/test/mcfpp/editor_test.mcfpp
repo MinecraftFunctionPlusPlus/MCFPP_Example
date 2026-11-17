@@ -1,0 +1,9 @@
+import mcfpp.test:*
+import showcase.editor.models:Task
+import showcase.editor.services:*
+
+@Test
+func crossFileResolution() {
+    var task = Task.new("daily", 15)
+    assertEquals(30, reward(task))
+}

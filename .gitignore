@@ -40,3 +40,14 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+# Generated MCFPP state, local tool paths and verification output.
+**/.mcfpp/
+**/build/
+**/mcfpp.lock
+**/mcfpp-mni.lock
+**/mcfpp.lock.pending
+**/__pycache__/
+.env
+.env.*
+*.log

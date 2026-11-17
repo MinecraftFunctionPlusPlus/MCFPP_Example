@@ -1,0 +1,13 @@
+schema = 1
+name = "text"
+namespace = "showcase.text"
+version = "26.3"
+description = "文本与原版命令"
+sourcePath = "src/main/mcfpp"
+targetPath = "build"
+
+[toolchain]
+version = "java25-v1"
+
+[mni]
+enabled = false

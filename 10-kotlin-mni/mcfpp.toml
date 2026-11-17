@@ -1,0 +1,13 @@
+schema = 1
+name = "mni"
+namespace = "showcase.mni"
+version = "26.3"
+description = "Kotlin MNI 宏"
+sourcePath = "src/main/mcfpp"
+targetPath = "build"
+
+[toolchain]
+version = "java25-v1"
+
+[mni]
+enabled = true

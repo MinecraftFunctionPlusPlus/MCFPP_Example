@@ -1,0 +1,13 @@
+import mcfpp.test:*
+
+@Test
+func composedModels() {
+    var marker = Marker.new(3, 4, "spawn")
+    var boxed: Box<int> = { value: marker.total() }
+    assertEquals(7, boxed.value)
+    assertTrue(label(marker) == "spawn")
+    var missing: Reward = {}
+    var zero: Reward = { amount: 0 }
+    assertEquals(7, rewardOrDefault(missing))
+    assertEquals(0, rewardOrDefault(zero))
+}

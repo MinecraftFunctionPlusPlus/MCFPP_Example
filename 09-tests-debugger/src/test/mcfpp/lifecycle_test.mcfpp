@@ -1,0 +1,31 @@
+import mcfpp.test:*
+
+@BeforeEach
+func setup() {
+    /scoreboard objectives add showcase_fixture dummy
+    /scoreboard players set #ready showcase_fixture 1
+}
+
+@AfterEach
+func cleanup() {
+    /scoreboard players reset #ready showcase_fixture
+}
+
+@Test
+func recursiveResult() {
+    assertEquals(6, recurse(3))
+    assertEquals(2, increment(1))
+    var found = scoreRef("#ready", "showcase_fixture").tryRead { value -> assertEquals(1, value) }
+    assertTrue(found)
+}
+
+@Test
+func structuredValues() {
+    var payload: Payload = {values: [2, 9]}
+    assertEquals(9, payload.values[1])
+    main()
+}
+
+@Disabled("演示插件中的跳过状态；移除 Disabled 即可体验失败定位")
+@Test
+func pendingFeature() { fail("这是一条刻意保留的失败消息") }

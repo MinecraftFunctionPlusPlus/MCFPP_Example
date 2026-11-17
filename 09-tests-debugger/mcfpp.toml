@@ -1,0 +1,13 @@
+schema = 1
+name = "debugger"
+namespace = "showcase.debugger"
+version = "26.3"
+description = "源码测试与调试"
+sourcePath = "src/main/mcfpp"
+targetPath = "build"
+
+[toolchain]
+version = "java25-v1"
+
+[mni]
+enabled = false

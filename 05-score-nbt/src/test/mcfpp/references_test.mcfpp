@@ -1,0 +1,14 @@
+import mcfpp.test:*
+
+@Test
+func addressCopiesKeepTheirTarget() {
+    main()
+    var scorePresent = scoreRef("#player", "showcase_points").tryRead { value -> assertEquals(11, value) }
+    var firstPresent = nbtStorageRef<int>("showcase:references", "first").tryRead { value -> assertEquals(21, value) }
+    var secondPresent = nbtStorageRef<int>("showcase:references", "second").tryRead { value -> assertEquals(99, value) }
+    assertTrue(scorePresent)
+    assertTrue(firstPresent)
+    assertTrue(secondPresent)
+    var missing = nbtStorageRef<int>("showcase:references", "missing").tryRead { value -> fail("unexpected value") }
+    assertFalse(missing)
+}

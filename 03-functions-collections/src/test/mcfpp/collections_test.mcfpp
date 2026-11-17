@@ -1,0 +1,21 @@
+import mcfpp.test:*
+
+@Test
+func transformsPreserveTheSource() {
+    var values = [1, 2]
+    assertEquals(6, doubledTotal(values))
+    assertEquals(2, values[1])
+}
+
+@Test
+func filteredRewards() {
+    assertEquals(10, rewardTotal([1, 2]))
+}
+
+@Test
+func functionValues() {
+    var add = { left: int, right: int -> left + right }
+    assertEquals(5, add(2, 3))
+    var transform: (int) -> int = doubled
+    assertEquals(8, transform(4))
+}
