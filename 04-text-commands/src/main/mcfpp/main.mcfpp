@@ -2,7 +2,7 @@ import mcfpp.lang:*
 
 /// 为奖励创建可交互文本。
 func rewardLabel(name: string, points: int): text {
-    return (Text.of(name).color("gold").bold() + Text.of(" + ") + Text.of(points).color("green"))
+    return "${Text.of(name).color("gold").bold()} + ${Text.of(points).color("green")}"
         .hover(Text.of("点击后在聊天栏填入帮助命令"))
         .suggestCommand("/help")
 }
@@ -10,7 +10,7 @@ func rewardLabel(name: string, points: int): text {
 func main() {
     var points = 25
     print(rewardLabel("任务奖励", points))
-    print(Text.of("跳跃键：") + Text.keybind("key.jump"))
+    print("跳跃键：${Text.keybind("key.jump")}")
     print(Text.translatable("showcase.welcome", [Text.of("Steve")], "Welcome, %s!"))
     /{
         scoreboard objectives add showcase_text dummy

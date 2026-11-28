@@ -2,7 +2,7 @@ import mcfpp.minecraft.entity:*
 import mcfpp.minecraft.std:*
 
 func stoneMarkerData(incoming: nbt): nbt {
-    var defaults: nbt = {block_state: {Name: "minecraft:stone"}, Tags: ["showcase_marker"]}
+    var defaults: nbt = {block_state: "minecraft:stone", Tags: ["showcase_marker"]}
     return defaults.merge(incoming)
 }
 
@@ -24,7 +24,7 @@ func spawnFromTemplate() {
     var template = StoneMarker({})
     template.initialCount = 20
     var first = template.summon()
-    var second = template.summon({block_state: {Name: "minecraft:granite"}})
+    var second = template.summon({block_state: "minecraft:granite"})
     consumeAndReport(first, second)
 }
 

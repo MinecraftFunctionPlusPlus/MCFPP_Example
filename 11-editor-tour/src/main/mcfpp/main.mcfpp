@@ -1,4 +1,3 @@
-import mcfpp.lang:*
 import showcase.editor.models:Task
 import showcase.editor.services:*
 
@@ -8,5 +7,5 @@ typealias Task as Mission
 func main() {
     var mission: Mission = {name: "探索遗迹", points: 15}
     var result = reward(mission)
-    print(Text.of(mission.name).color("gold") + Text.of(result))
+    print("${mission.name}${result}")
 }

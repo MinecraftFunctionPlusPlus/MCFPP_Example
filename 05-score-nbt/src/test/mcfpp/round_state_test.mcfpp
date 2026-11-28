@@ -1,0 +1,29 @@
+import mcfpp.test:*
+
+@Test
+func roundStateKeepsItsDeclaredBinding() {
+    var state: RoundState = running
+    assertTrue(state == RoundState.running)
+    assertEquals(1, state.value)
+    assertEquals("running", state.identifier)
+
+    /data modify storage showcase:references roundInput set value 5
+    assertTrue(copyRoundState())
+    assertTrue(nbtStorageRef<RoundState>("showcase:references", "roundOutput").tryRead { decoded ->
+        assertTrue(decoded == RoundState.running)
+    })
+    // Minecraft reports an unchanged tag only when both its value and type match.
+    /data modify storage showcase:references expected set value 5b
+    /execute store success score #changed mcfpp_test run data modify storage showcase:references expected set from storage showcase:references roundOutput
+    assertTrue(scoreRef("#changed", "mcfpp_test").tryRead { changed -> assertEquals(0, changed) })
+
+    /data modify storage showcase:references roundInput set value "waiting"
+    assertTrue(copyRoundState())
+    /data modify storage showcase:references roundInput set value 99
+    assertFalse(copyRoundState())
+    /data remove storage showcase:references roundInput
+    assertFalse(copyRoundState())
+    assertTrue(nbtStorageRef<string>("showcase:references", "roundOutput").tryRead { label ->
+        assertEquals("waiting", label)
+    })
+}

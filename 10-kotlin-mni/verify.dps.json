@@ -9,6 +9,7 @@
   ],
   "assertions": [
     {"score": {"target": "#answer", "objective": "showcase_mni", "equals": 42}},
-    {"score": {"target": "#total", "objective": "showcase_mni", "equals": 6}}
+    {"score": {"target": "#total", "objective": "showcase_mni", "equals": 6}},
+    {"output": {"command": "tellraw", "text": "20", "count": 1}}
   ]
 }

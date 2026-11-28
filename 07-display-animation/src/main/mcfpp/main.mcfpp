@@ -29,16 +29,6 @@ func main() {
     }
 }
 
-func timers() {
-    loop(10) { frame ->
-        /say repeated-every-10-ticks
-        return frame < 2
-    }
-    schedule(20) {
-        /say after-20-ticks
-    }
-}
-
 func cleanup() {
     /kill @e[tag=showcase_animation]
 }

@@ -5,3 +5,4 @@ import showcase.editor.models:Task
 /// @param task 要计算的任务。
 /// @return 奖励分数。
 func reward(task: Task): int { return task.total() * 2 }
+

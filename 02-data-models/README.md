@@ -20,7 +20,7 @@ mcfpp test --dsb-jar /path/to/datapack-sandbox-cli.jar
 
 ## 预期结果
 
-输出 spawn、7、7、0；缺失 amount 使用默认值，存在的零保持为零。
+输出 `spawn`、`7`、`7`、`0`、`13`。缺失的 `amount` 使用默认值 `7`，已有的 `0` 保持为零。最后一项来自运行时坐标 `5 + 8`。
 
 ## 插件操作
 

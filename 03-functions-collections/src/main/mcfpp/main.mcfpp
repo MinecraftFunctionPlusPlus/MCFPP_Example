@@ -1,5 +1,17 @@
 func doubled(value: int): int { return value * 2 }
 
+func mapTest(values: list<int>): list<int> {
+    return values.map { it * 2 }
+}
+
+func forTest(values: list<int>): list<int> {
+    var re: list<int> = []
+    for (value : values) {
+        re.add(value * 2)
+    }
+    return re
+}
+
 func doubledTotal(values: list<int>): int {
     var transformed = values.map { it * 2 }
     return transformed.fold(0) { total, value -> total + value }
@@ -23,4 +35,22 @@ func main() {
     print(total)
     const label = "  MCFPP  ".trim().lowercase()
     print(label)
+
+    // 可用 /data modify storage showcase:inputs values set value [2,4,7] 替换列表。
+    /execute unless data storage showcase:inputs values run data modify storage showcase:inputs values set value [3,4,6]
+    var qwq = nbtStorageRef<list<int>>("showcase:inputs", "values")
+    qwq.tryRead { input ->
+        external liveValues: list<int> = input
+        print(rewardTotal(liveValues))
+    }
+    qwq.set([0, 0, 0])
+    qwq.tryRead { input ->
+        print(input)
+    }
+}
+
+func anotherMain() {
+    external test = [1, 2, 3]
+    var r = mapTest(test)
+    var a = forTest(test)
 }

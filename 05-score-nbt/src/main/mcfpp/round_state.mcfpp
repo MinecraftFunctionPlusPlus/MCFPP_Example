@@ -1,0 +1,11 @@
+enum RoundState { waiting, running=5b, finished }
+
+/// Read the round state written by another datapack and save its declared NBT binding.
+func copyRoundState(): bool {
+    var input = nbtStorageRef<RoundState>("showcase:references", "roundInput")
+    var output = nbtStorageRef<RoundState>("showcase:references", "roundOutput")
+    return input.tryRead { state ->
+        output.set(state)
+        print(state.identifier)
+    }
+}

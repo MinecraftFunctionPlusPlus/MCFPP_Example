@@ -26,7 +26,7 @@ IDEA 单独打开编号目录，在 **Settings → Tools → MCFPP** 配置工�
 | [数据模型与泛型](02-data-models) | 组合继承、工厂、结构类型、泛型和可选字段 |
 | [函数值与集合](03-functions-collections) | lambda、函数引用、捕获、map/filter/fold 和字符串 |
 | [文本与原版命令](04-text-commands) | text 样式、悬停/点击、翻译、命令语句块及插值 |
-| [ScoreRef 与 NBTRef](05-score-nbt) | 显式地址、同步读取、复制引用和值缺失处理 |
+| [ScoreRef 与 NBTRef](05-score-nbt) | 显式地址、同步读取、复制引用，以及枚举与原生 NBT 的读写 |
 | [实体模板与上下文](06-entities-context) | 实体字段、类型化引用、选择器和 forEachAt |
 | [展示实体与调度](07-display-animation) | 26.3 浮点、属性 setter、tick/loop/schedule 和渲染预览 |
 | [原版资源整合](08-vanilla-resources) | 数据文件、函数标签、advancement 回调和资源包 |

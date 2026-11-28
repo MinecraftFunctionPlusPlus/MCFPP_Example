@@ -10,4 +10,9 @@ func main() {
     /scoreboard players set #total showcase_mni ${total}
     print(value)
     print(total)
+
+    // 宏在编译期展开，循环的次数和初始值从运行时变量读取。
+    external iterations = 5
+    external initialValue = 10
+    print(repeatFold(iterations, initialValue) { accumulator, index -> accumulator + index })
 }

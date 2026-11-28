@@ -19,4 +19,7 @@ func main() {
     const absent = nbtStorageRef<int>("showcase:references", "missing")
     var present = absent.tryRead { value -> print(value) }
     if (!present) { print("missing is different from zero") }
+
+    /data modify storage showcase:references roundInput set value 5
+    copyRoundState()
 }

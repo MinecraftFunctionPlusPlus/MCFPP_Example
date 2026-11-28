@@ -30,10 +30,21 @@ func half(value: float): float { return value * 0.5 }
 #endif
 
 func main() {
-    var total = sumTo(5)
-    var product = factorial(5)
-    var decimal = half(5.0)
-    print(Text.of("sum=") + Text.of(total))
-    print(Text.of("factorial=") + Text.of(product))
-    print(decimal)
+    print("sum = ${sumTo(5)}")
+    print("factorial = ${factorial(5)}")
+    print(half(5.0))
+
+    // 运行前可用 /data modify storage showcase:inputs limit set value 3 改变输入。
+    /execute unless data storage showcase:inputs limit run data modify storage showcase:inputs limit set value 6
+    nbtStorageRef<int>("showcase:inputs", "limit").tryRead { input ->
+        external limit = input
+        external threshold = 8
+        if (limit <= threshold) {
+            print("dynamic sum = ${sumTo(limit)}")
+        } else {
+            print("dynamic limit exceeds threshold")
+        }
+    }
+    external measure = 7.5
+    print(half(measure))
 }

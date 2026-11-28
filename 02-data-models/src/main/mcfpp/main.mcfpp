@@ -16,13 +16,13 @@ data Marker: Position, Named {
 }
 
 data Box<T> { var value: T }
-data Reward { var amount: int? }
+data Reward { var amount: int?}
 
 func label(value: { name: string }): string { return value.name }
 func rewardOrDefault(reward: Reward): int { return reward.amount ?: 7 }
 
 func main() {
-    var marker = Marker.new(3, 4, "spawn")
+    var marker = Marker(3, 4, "spawn")
     var box: Box<int> = { value: marker.total() }
     var missing: Reward = {}
     var zero: Reward = { amount: 0 }
@@ -30,4 +30,20 @@ func main() {
     print(box.value)
     print(rewardOrDefault(missing))
     print(rewardOrDefault(zero))
+
+    // 用运行时坐标构造数据模板，再把结果写入可选字段。
+    external markerX = 5
+    external markerY = 8
+    var liveMarker = Marker(markerX, markerY, "checkpoint")
+    var liveReward: Reward = { amount: liveMarker.total() }
+    //    var liveReward: Reward = {}
+    var test = liveReward.amount
+    print(rewardOrDefault(liveReward))
+}
+
+func test() {
+    var liveReward: Reward = {}
+    //    var test = liveReward.amount    // 空值错误
+    var test = liveReward.amount ?: 1
+    print(test)
 }

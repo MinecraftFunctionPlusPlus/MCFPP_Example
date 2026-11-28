@@ -12,3 +12,11 @@ func addressCopiesKeepTheirTarget() {
     var missing = nbtStorageRef<int>("showcase:references", "missing").tryRead { value -> fail("unexpected value") }
     assertFalse(missing)
 }
+
+@Test
+func missingScoreDiffersFromZero() {
+    /scoreboard objectives add showcase_points dummy
+    /scoreboard players set #zero showcase_points 0
+    assertTrue(scoreRef("#zero", "showcase_points").tryRead { value -> assertEquals(0, value) })
+    assertFalse(scoreRef("#absent", "showcase_points").tryRead { value -> fail("unexpected score") })
+}

@@ -19,3 +19,16 @@ func functionValues() {
     var transform: (int) -> int = doubled
     assertEquals(8, transform(4))
 }
+
+func foldWith(values: list<int>, operation: (int, int) -> int): int {
+    return values.fold(0, operation)
+}
+
+@Test
+func runtimeCollections() {
+    external values: list<int> = [3, 4, 6]
+    assertEquals(50, rewardTotal(values))
+    assertEquals(26, doubledTotal(values))
+    assertEquals(13, foldWith(values, { total, value -> total + value }))
+    assertEquals(6, values[2])
+}
