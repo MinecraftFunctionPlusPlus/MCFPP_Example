@@ -6,7 +6,7 @@
 
 安装支持 26.3 的 MCFPP CLI（编译器当前开发版 0.1.0）及对应版本的插件。终端和插件均选择 JDK 25。
 
-DSB 使用包含本次修复的版本：[源码补丁与重建步骤](tools/runtime/README.md)。它补齐实体召唤、UUID、execute/store 及追踪开销问题。
+示例使用 Datapack Sandbox `1.3.0`。[运行时版本及构建步骤](tools/runtime/README.md)
 
 ```sh
 cd 01-language-basics
