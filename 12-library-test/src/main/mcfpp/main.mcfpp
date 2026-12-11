@@ -1,0 +1,18 @@
+import dio:EaseFunction
+import dio:Vector3Anim
+import dio:startAnim
+
+@Run
+func main() {
+    const uuid = UUID("0-0-0-0-1")
+    summon<ItemDisplay>(~ ~1 ~, { item: { id: "minecraft:stone" }, UUID: uuid })
+    entityByUUID(uuid).withEntityCtx { ctx ->
+        startAnim(Vector3Anim(
+            [0, 3, 0],
+            [0, 0, 0],
+            60,
+            "transformation.translation",
+            EaseFunction.BounceOut
+        ))
+    }
+}

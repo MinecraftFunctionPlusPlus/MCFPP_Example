@@ -1,0 +1,7 @@
+{
+	"schema":1,
+	"mni":[],
+	"mcfpp":{
+		"moe.afox.lib:floating_ui":"0.1.0"
+	}
+}

@@ -1,0 +1,15 @@
+"schema" = 1
+"name" = "12-library-test"
+"namespace" = "12-library-test"
+"version" = "26.3"
+"description" = "A new MCFPP datapack"
+"sourcePath" = "src/main/mcfpp"
+"targetPath" = "build"
+"dataPath" = "src/main/resources/data"
+"assetsPath" = "src/main/resources/assets"
+
+["toolchain"]
+"version" = "java25-v1"
+
+["mni"]
+"enabled" = false
