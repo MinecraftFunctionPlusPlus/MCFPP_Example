@@ -1,7 +1,12 @@
 // 每一个宏都通过显式 func 声明公开。
 func answer(): int = showcase.mni.ShowcaseMacros.answer
-func repeatFold(times: int, initial: int, body: (int, int) -> int): int = showcase.mni.ShowcaseMacros.repeatFold
+func repeatFold(
+    times: int,
+    initial: int,
+    body: (int, int) -> int
+): int = showcase.mni.ShowcaseMacros.repeatFold
 
+@Run
 func main() {
     var total = repeatFold(4, 0) { accumulator, index -> accumulator + index }
     var value = answer()
